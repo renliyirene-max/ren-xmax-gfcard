@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gift Card Natal 🎄</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #b30000, #e60000);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.12);
+      padding: 20px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    input, textarea, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 10px;
+      border: none;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: none;
+    }
+
+    button {
+      background: #ffd966;
+      color: #800000;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #ffeb99;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .verse {
+      margin-top: 15px;
+      font-style: italic;
+      background: rgba(255,255,255,0.15);
+      padding: 10px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- STEP 1 -->
+  <div id="step1">
+    <h1>🎄 Gift Card Natal 🎄</h1>
+    <p>Masukin nama kamu dulu ya 🤍</p>
+    <input type="text" id="nameInput" placeholder="Nama kamu">
+    <button onclick="nextStep()">Lanjut</button>
+  </div>
+
+  <!-- STEP 2 -->
+  <div id="step2" class="hidden">
+    <h1>Selamat Natal 🎄</h1>
+    <p id="greetingText"></p>
+    <button onclick="showVerseStep()">Lanjut</button>
+  </div>
+
+  <!-- STEP 3 -->
+  <div id="step3" class="hidden">
+    <h1>Pilih Pesan Natal ✨</h1>
+    <select id="verseOption" onchange="showVerse()">
+      <option value="">-- Pilih --</option>
+      <option value="1">Damai</option>
+      <option value="2">Kasih</option>
+      <option value="3">Pengharapan</option>
+    </select>
+
+    <div id="verseText" class="verse hidden"></div>
+    <button onclick="showReplyStep()">Lanjut</button>
+  </div>
+
+  <!-- STEP 4 -->
+  <div id="step4" class="hidden">
+    <h1>Balasan buat aku 🤍</h1>
+    <textarea id="replyText" rows="4" placeholder="Tulis ucapan Natal kamu buat aku..."></textarea>
+    <button onclick="saveReply()">Kirim</button>
+    <p id="thanksMsg" class="hidden">Terima kasih 🤍 Tuhan memberkati 🎄</p>
+  </div>
+
+</div>
+
+<script>
+  let userName = "";
+
+  function nextStep() {
+    userName = document.getElementById("nameInput").value;
+    if (!userName) return alert("Nama dulu ya 😊");
+
+    document.getElementById("step1").classList.add("hidden");
+    document.getElementById("step2").classList.remove("hidden");
+
+    document.getElementById("greetingText").innerText =
+      `Hai ${userName} 🤍
+      Semoga damai dan sukacita Natal menyertai kamu dan keluarga.
+      Terima kasih sudah jadi bagian dari hidupku 🎄✨`;
+  }
+
+  function showVerseStep() {
+    document.getElementById("step2").classList.add("hidden");
+    document.getElementById("step3").classList.remove("hidden");
+  }
+
+  function showVerse() {
+    const verse = document.getElementById("verseText");
+    const option = document.getElementById("verseOption").value;
+
+    let text = "";
+    if (option === "1") {
+      text = "“Damai sejahtera Kutinggalkan bagimu.” (Yohanes 14:27)";
+    } else if (option === "2") {
+      text = "“Karena begitu besar kasih Allah akan dunia ini.” (Yohanes 3:16)";
+    } else if (option === "3") {
+      text = "“Sesungguhnya Aku menyertai kamu senantiasa.” (Matius 28:20)";
+    }
+
+    if (text) {
+      verse.innerText = text;
+      verse.classList.remove("hidden");
+    }
+  }
+
+  function showReplyStep() {
+    document.getElementById("step3").classList.add("hidden");
+    document.getElementById("step4").classList.remove("hidden");
+  }
+
+  function saveReply() {
+    const reply = document.getElementById("replyText").value;
+    if (!reply) return alert("Tulis dulu ya 🤍");
+
+    let replies = JSON.parse(localStorage.getItem("natalReplies")) || [];
+    replies.push({
+      name: userName,
+      message: reply,
+      date: new Date().toLocaleString()
+    });
+
+    localStorage.setItem("natalReplies", JSON.stringify(replies));
+
+    document.getElementById("replyText").value = "";
+    document.getElementById("thanksMsg").classList.remove("hidden");
+  }
+</script>
+
+</body>
+</html>
